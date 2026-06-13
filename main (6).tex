@@ -1,0 +1,220 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry} 
+\usepackage{xcolor} 
+\usepackage{tcolorbox} 
+\usepackage{titlesec} 
+
+% --- Colors ---
+\definecolor{primaryblue}{RGB}{0, 102, 204}
+\definecolor{darkgreen}{RGB}{0, 153, 76}
+\definecolor{darkred}{RGB}{204, 0, 0}
+\definecolor{bglight}{RGB}{245, 247, 250}
+\definecolor{codebg}{RGB}{240, 240, 240}
+
+% --- Formatting ---
+\titleformat{\section}{\color{primaryblue}\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\color{darkgreen}\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+% Custom command for R Code and Output boxes
+\newcommand{\rcode}[1]{%
+    \begin{tcolorbox}[colback=codebg, colframe=gray!50, arc=0mm, title=\textbf{R Code:}, coltitle=black, fonttitle=\small\bfseries]
+    \texttt{#1}
+    \end{tcolorbox}%
+}
+
+\newcommand{\routput}[1]{%
+    \begin{tcolorbox}[colback=bglight, colframe=darkgreen, arc=0mm, title=\textbf{Output:}, coltitle=darkgreen, fonttitle=\small\bfseries]
+    \texttt{#1}
+    \end{tcolorbox}%
+}
+
+\begin{document}
+
+% --- Header ---
+\begin{center}
+    {\LARGE \bfseries \color{primaryblue} Assignment No: 2} \\[0.4cm]
+    {\Large \bfseries R Notes} \\[0.8cm]
+    
+    \begin{minipage}{0.5\textwidth}
+        \begin{flushleft} \large
+            \textbf{Name:} Hejbun Nahar \\
+            \textbf{ID:} 12310035
+        \end{flushleft}
+    \end{minipage}
+    \begin{minipage}{0.4\textwidth}
+        \begin{flushright} \large
+            \textbf{Date:} \today
+        \end{flushright}
+    \end{minipage}
+    
+    \vspace{0.5cm}
+    \color{primaryblue}\hrule height 1pt
+\end{center}
+
+\vspace{0.5cm}
+
+% --- Content Starts Here ---
+
+\section*{Environment Setup}
+\rcode{getwd() \\ 
+setwd(""C:/Users/DELL/Documents/HRJBUN STAT2205"")}
+
+\hrule \vspace{0.5cm}
+
+% Question 1
+\subsection*{Question 1: What is the output of following code?}
+\rcode{x <- c(1,2,3,4,5) \\
+cat(length(x), class(x))}
+\subsection{Output}
+\routput{5 numeric}
+
+% Question 7
+\subsection*{Question 7: What does the following code return?}
+\rcode{x <- c(10,20,30,40,50) \\
+x[c(2,4)]}
+\subsection{output}
+\routput{[1] 20 40}
+
+% Question 8
+\subsection*{Question 8: What is the result of this code?}
+\rcode{x <- 1:5 \\
+x > 3}
+\subsection{output}
+\routput{[1] FALSE FALSE FALSE  TRUE  TRUE}
+
+% Question 9
+\subsection*{Question 9: What does negative indexing do in R?}
+\rcode{x <- c(5,10,15,20) \\
+x[-2]}
+\subsection{output}
+\routput{[1]  5 15 20}
+
+% Question 13
+\subsection*{Question 13: What does this code produce?}
+\rcode{df <- data.frame(x=1:3, y=c("a","b","c")) \\
+nrow(df); ncol(df)}
+\subsection{output}
+\routput{[1] 3 \\
+[1] 2}
+
+% Question 16
+\subsection*{Question 16: What is the output of this function call?}
+\rcode{add <- function(a, b=10) \{ \\
+\ \ return(a+b) \\
+\} \\
+add(5)}
+\subsection{output}
+\routput{[1] 15}
+
+% Question 17
+\subsection*{Question 17: What does the apply family function sapply() do?}
+\rcode{sapply(1:4, function(x) x^2)}
+\subsection{output}
+\routput{[1]  1  4  9 16}
+
+% Question 32
+\subsection*{Question 32: What does nchar() return?}
+\rcode{nchar("Hello, R!")}
+\subsection{output}
+\routput{[1] 9}
+
+% Question 33
+\subsection*{Question 33: what is the output of this code?}
+\rcode{x <- "Data Science" \\
+toupper(substring(x,1,4))}
+\subsection{output}
+\routput{[1] "DATA"}
+
+% Question 34
+\subsection*{Question 34: Which function replaces All occurrences of a pattern in a string?}
+\rcode{x <- " the cat sat on the mat" \\
+gsub("at","og",x)}
+\subsection{output}
+\routput{[1] " the cog sog on the mog"}
+
+% Question 35
+\subsection*{Question 35: What does this stringr code produce?}
+\rcode{library(stringr) \\
+str\_split("a,b,c,d", ",")}
+\subsection{output}
+\routput{[[1]] \\
+[1] "a" "b" "c" "d"}
+
+% Question 36
+\subsection*{Question 36: How do you detect if a pattern exists in a string in base R?}
+\rcode{x <- c("apple","banana","cherry") \\
+grepl("an", x)}
+\subsection{output}
+\routput{[1] FALSE  TRUE FALSE}
+
+% Question 37
+\subsection*{Question 37: What does paste() vs paste0() do differently?}
+\rcode{paste("R", "is", "great") \\
+paste0("R", "is", "great")}
+\subsection{output}
+\routput{[1] "R is great" \\
+[1] "Risgreat"}
+
+% Question 38
+\subsection*{Question 38: What is the output of this for loop?}
+\rcode{total <- 0 \\
+for(i in 1:5)\{ \\
+\ \ total <- total+i \\
+\} \\
+cat(total)}
+\subsection{output}
+\routput{15}
+
+% Question 39
+\subsection*{Question 39: What does break do inside a loop?}
+\rcode{for(i in 1:10)\{ \\
+\ \ if(i==4) break \\
+\ \ cat(i, " ") \\
+\}}
+\subsection{output}
+\routput{1 2 3 }
+
+% Question 40
+\subsection*{Question 40: What is the output of this while loop?}
+\rcode{x <- 1 \\
+while(x < 5)\{ \\
+\ \ x <- x*2 \\
+\} \\
+cat(x)}
+\subsection{output}
+\routput{4}
+
+% Question 2
+\subsection*{Question 2: What does apply() do with margin 1 vs MARGIN=2?}
+\rcode{m <- matrix(1:9, nrow=3) \\
+apply(m, 1, sum) \\
+apply(m, 2, sum)}
+\subsection{output}
+\routput{[1] 12 15 18 \\
+[1]  6 15 24}
+
+% Question 43
+\subsection*{Question 43: What does tapply() do?}
+\rcode{scores <- c(85,90,78,92,88) \\
+group <- c("A","B","A","B","A") \\
+tapply(scores, group, mean)}
+\routput{\ A\ \ \ B \\
+83.6 91.0}
+
+% Question 44
+\subsection*{Question 44: What is the output of this Map() call?}
+\rcode{result <- Map(function(x,y) x+y, c(1,2,3), c(10,20,30)) \\
+result}
+\routput{[[1]] \\
+[1] 11 \\
+\\
+[[2]] \\
+[1] 22 \\
+\\
+[[3]] \\
+[1] 33}
+
+\end{document}
